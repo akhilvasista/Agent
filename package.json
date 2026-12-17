@@ -1,0 +1,13 @@
+{
+  "name": "promisegap-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Evidence-first AI commitment tracking and human-approved follow-ups.",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "start": "node server/index.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check docs/app.mjs && node --check docs/engine.mjs && node --check server/index.mjs && node --check server/ai.mjs"
+  }
+}

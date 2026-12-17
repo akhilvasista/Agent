@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a2b">
+<meta name="description" content="PromiseGap turns everyday promises into trackable commitments with evidence, deadline monitoring and human-approved follow-ups.">
+<title>PromiseGap — Commitment intelligence</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to workspace</a>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="./" aria-label="PromiseGap home"><span class="logo"><i></i><i></i><i></i></span><span>promise<span class="brand-accent">gap.</span><small>COMMITMENT INTELLIGENCE</small></span></a>
+  <nav aria-label="Workspace">
+    <span class="nav-label">WORKSPACE</span>
+    <button class="nav active" data-view="overview"><span>◈</span> Overview</button>
+    <button class="nav" data-view="capture"><span>⊕</span> Capture evidence</button>
+    <button class="nav" data-view="commitments"><span>▤</span> Commitments <b id="nav-count">0</b></button>
+    <button class="nav" data-view="activity"><span>⌁</span> Agent activity</button>
+    <span class="nav-label about-label">RESOURCES</span>
+    <a class="nav" href="https://github.com/akhilvasista/Agent" target="_blank" rel="noopener noreferrer"><span>⌘</span> Source code <span class="external">↗</span></a>
+    <button class="nav" data-view="about"><span>ⓘ</span> How it works</button>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="privacy"><span class="privacy-icon">◉</span><div><strong>Private by default</strong><small>Demo data stays in this browser.</small></div></div>
+    <button class="text-btn" id="reset">Reset workspace</button>
+    <div class="version">PROMISEGAP / V1.0</div>
+  </div>
+</aside>
+<main id="main">
+<header class="topbar">
+  <div><span class="subtle">Workspace</span><span class="chevron"> / </span><strong id="breadcrumb">Overview</strong></div>
+  <div class="header-actions"><span class="mode-indicator"><i></i><span id="mode-label">Local demo</span></span><button id="header-add" class="btn primary">＋ New evidence</button></div>
+</header>
+<div class="content">
+<section id="overview" class="view">
+  <section class="hero">
+    <div class="hero-copy"><span class="hero-kicker"><i></i> YOUR COMMITMENT AGENT</span><h1>Promises made.<br> <em>Promises kept.</em></h1><p>Turn receipts, support chats and service updates into a living timeline of what you're owed.</p><div class="hero-buttons"><button class="btn mint" id="hero-demo">▶ Run live walkthrough</button><button class="btn ghost" data-jump="capture">Capture your own ↗</button></div></div>
+    <div class="visual" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="orbit-sweep"></div><div class="spark s1"></div><div class="spark s2"></div><div class="spark s3"></div><div class="core"><div class="core-inner">◇</div><small>AGENT</small></div><div class="sat sat1"><b>▤</b><span>Evidence</span></div><div class="sat sat2"><b>◷</b><span>Deadline</span></div><div class="sat sat3"><b>✓</b><span>Resolution</span></div><span class="visual-caption">EVIDENCE → COMMITMENT → ACTION</span></div>
+  </section>
+  <div class="section-heading"><div><h2>Your commitments</h2><p id="summary-date"></p></div><button class="text-btn strong" data-jump="commitments">View all →</button></div>
+  <div id="stats" class="stats"></div>
+  <div class="dashboard-grid">
+    <section class="panel"><div class="panel-head"><div><h3>Needs your attention</h3><p>Prioritized by deadline</p></div><span class="tag" id="attention-tag"></span></div><div id="attention"></div></section>
+    <section class="panel"><div class="panel-head"><div><h3>Agent loop</h3><p>From evidence to action</p></div><span class="live-dot"></span></div><div id="loop-preview" class="loop-preview"></div><button class="btn outline wide" data-jump="capture">Try the agent →</button></section>
+  </div>
+</section>
+<section id="capture" class="view" hidden>
+  <div class="page-heading"><div><h1>Capture evidence</h1><p>Give the agent a conversation, invoice or support message.</p></div></div>
+  <div class="capture-grid">
+    <section class="panel capture-card"><div class="panel-head"><div><h3>Evidence source</h3><p>Choose a sample or paste your own.</p></div><span class="tag">INPUT</span></div>
+      <div id="scenarios" class="scenarios"></div>
+      <label for="source-date">Date of conversation</label><input id="source-date" type="date">
+      <label for="source-text">Conversation or document text</label><textarea id="source-text" rows="9" maxlength="16000" placeholder="From: Example Store&#10;We will refund ₹2,499 within 7 days."></textarea>
+      <div class="file-row"><label class="btn outline upload-label" for="file">＋ Attach text / image</label><input id="file" type="file" accept="text/plain,.txt,.md,.csv,image/png,image/jpeg,image/webp" hidden><button class="btn outline" id="camera-button">◉ Use webcam</button></div>
+      <div id="attachment" class="attachment" hidden><img id="image-preview" alt="Attached evidence"><div><strong id="attachment-name"></strong><p>Image analysis requires live AI mode.</p><button id="remove-image" class="text-btn">Remove image</button></div></div>
+      <div id="camera-box" hidden><video id="video" autoplay playsinline muted></video><div class="file-row"><button class="btn primary" id="take-photo">Capture photo</button><button class="btn outline" id="close-camera">Close webcam</button></div></div>
+      <details class="engine-settings"><summary>Analysis mode <span id="mode-detail">Offline rules</span></summary><label for="engine-mode">Engine</label><select id="engine-mode"><option value="local">Local rules — no API key</option><option value="live">Live AI — configured server</option></select><p>The local engine reads supported text patterns. Live AI sends selected evidence to the configured server and model provider only when you analyze it.</p></details>
+      <button class="btn primary wide analyze-btn" id="analyze">◈ Analyze evidence</button><p class="fine" id="capture-message" role="status"></p>
+    </section>
+    <section class="panel pipeline-card"><div class="panel-head"><div><h3>Agent investigation</h3><p>Observable workflow, not hidden reasoning</p></div><span id="run-status" class="tag">READY</span></div><div id="pipeline" class="pipeline"></div><div id="results" class="results" aria-live="polite"><div class="empty"><div>◇</div><h3>Ready when you are</h3><p>Select a sample and analyze its commitments.</p></div></div></section>
+  </div>
+</section>
+<section id="commitments" class="view" hidden>
+  <div class="page-heading"><div><h1>Commitments</h1><p>Review promises, inspect evidence and close the loop.</p></div><button class="btn primary" data-jump="capture">＋ Add evidence</button></div>
+  <div class="toolbar"><input id="search" placeholder="Search provider, commitment or evidence" aria-label="Search commitments"><select id="filter" aria-label="Filter status"><option>All statuses</option><option>Overdue</option><option>Due soon</option><option>On track</option><option>Needs review</option><option>Resolved</option></select><button id="export" class="btn outline">↓ Export JSON</button></div>
+  <div id="commitment-list" class="commitment-list"></div>
+</section>
+<section id="activity" class="view" hidden><div class="page-heading"><div><h1>Agent activity</h1><p>Review the actual events recorded in your workspace.</p></div></div><section class="panel" id="activity-list"></section></section>
+<section id="about" class="view" hidden><div class="page-heading"><div><h1>How PromiseGap works</h1><p>Evidence-first, human-approved commitment tracking.</p></div></div><div class="about-grid"><section class="panel"><h3>01 / Ingest</h3><p>Paste evidence, attach a text file, or optionally capture an image using your webcam.</p></section><section class="panel"><h3>02 / Extract</h3><p>Local parsing handles supported patterns. Live AI uses structured model output and verifies textual excerpts against the input. Image transcriptions require visual review.</p></section><section class="panel"><h3>03 / Track</h3><p>A deterministic calendar-day policy evaluates deadlines and deduplicates commitment records. Unknown and business-day deadlines require review.</p></section><section class="panel"><h3>04 / Act</h3><p>Prepare a follow-up, review it, copy it manually and record confirmation. The agent never sends a message or claims independent payment verification.</p></section></div><section class="panel about-note"><h3>Demo vs. live AI</h3><p>GitHub Pages runs this browser-only demo. Start the included Node server on your own machine with an OpenAI API key to enable live multimodal extraction. No secrets are stored in this frontend. Monitoring runs while this page is open; it is not a cloud notification service.</p><a class="btn outline" href="https://github.com/akhilvasista/Agent">Read architecture & setup ↗</a></section></section>
+</div>
+<footer>PromiseGap AI <span>·</span> Human-in-the-loop by design <span>·</span> Sample data is fictional</footer>
+</main>
+</div>
+<dialog id="detail"><div id="detail-content"></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>

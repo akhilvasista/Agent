@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {addDays,validDate,dayDifference,statusOf,extractLocal,normalizeCandidate,seed,track,followup,resolve,identify,currency} from '../docs/engine.mjs';
+const date='2026-12-17';
+test('calendar arithmetic, leap days and invalid dates',()=>{assert.equal(addDays('2024-02-28',1),'2024-02-29');assert.equal(validDate('2026-02-30'),false);assert.equal(dayDifference('2026-12-14',date),-3);});
+test('four samples and two overdue',()=>{const items=seed(date);assert.equal(items.length,4);assert.equal(items.filter(x=>statusOf(x,date)==='Overdue').length,2);});
+test('extract anchored promise and exact evidence',()=>{const source='From: Shop\nDate: 2026-12-07\nSupport: We will refund ₹2,499 within 7 days.';const [c]=extractLocal(source,date);assert.equal(c.merchant,'Shop');assert.equal(c.dueDate,'2026-12-14');assert.equal(c.amount,2499);assert.equal(c.currency,'INR');assert.ok(source.includes(c.evidence));});
+test('does not invent a business-day deadline',()=>{const [c]=extractLocal('We will refund USD 10 within 7 business days.',date);assert.equal(c.dueDate,null);assert.equal(statusOf(c,date),'Needs review');});
+test('no promise on customer request or explicit negation',()=>{assert.deepEqual(extractLocal('Customer: Will you refund ₹500 within 7 days?\nSupport: We cannot promise a refund.',date),[]);});
+test('calendar weeks and explicit date',()=>{assert.equal(extractLocal('We will deliver in 2 WEEKS.',date)[0].dueDate,'2026-12-31');assert.equal(extractLocal('Warranty valid until 2027-01-01.',date)[0].dueDate,'2027-01-01');});
+test('unverified exact quote rejected; image requires review',()=>{const c={evidence:'invented quote',dueDate:date,category:'Refund'};assert.equal(normalizeCandidate(c,'Other source',date),null);assert.equal(normalizeCandidate(c,'',date,{image:true}).reviewRequired,true);});
+test('deduplication, draft, confirmation',()=>{const [c]=extractLocal('From: Shop\nWe will refund ₹100 tomorrow.',date);let list=track([],c);assert.equal(identify(c),list[0].id);assert.equal(track(list,c),list);assert.match(followup(list[0],date),/₹100/);assert.throws(()=>resolve(list[0],'no'));const item=resolve(list[0],'Refund credited',date);assert.equal(statusOf(item,date),'Resolved');assert.equal(item.resolution.verifiedBy,'User confirmation');});
+test('currency formatting does not assume missing amount',()=>{assert.equal(currency(null,'INR'),'—');assert.equal(currency(500,'INR'),'₹500');});
